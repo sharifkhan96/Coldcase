@@ -20,6 +20,13 @@ disappeared, and writes a short test that closes the case.
     solved by an input found in 4 tries
 ```
 
+## Motivation
+
+ColdCase was motivated by the **Software Measurement & Testing** module of my MSc in
+Computer Science at **King's College London**. I built it to explore a question behind the
+subject in practice: when a test suite misses a bug, why does it miss it, and what test
+would have caught it?
+
 ## The four ways a bug escapes
 
 | Verdict | What happened | What to do |
