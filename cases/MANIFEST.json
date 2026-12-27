@@ -1,0 +1,32 @@
+{
+  "name": "ColdCase teaching cases",
+  "description": "Eight small modules with deliberately flawed (or airtight) test suites. Each expected verdict was worked out by hand from the code and its tests, then compared with the tool.",
+  "license": "MIT",
+  "cases": [
+    {"dir": "01_unreached", "module": "greenhouse", "lesson": "A branch no test takes",
+     "expect": [{"before": "amount += (temperature - 20) * 2", "after": "amount -= (temperature - 20) * 2", "stage": "unreached"}],
+     "equivalent": ["if temperature >= 20:"]},
+    {"dir": "02_boundary", "module": "cinema", "lesson": "Every branch is covered, but never at the boundary",
+     "expect": [{"before": "if age < 12:", "after": "if age <= 12:", "stage": "uninfected"},
+                {"before": "if age < 12:", "after": "if age < 13:", "stage": "uninfected"}],
+     "equivalent": []},
+    {"dir": "03_masked", "module": "loyalty", "lesson": "A cap hides the mistake made before it",
+     "expect": [{"before": "earned = spend * 2", "after": "earned = spend * 3", "stage": "masked", "cold_line": 8}],
+     "equivalent": []},
+    {"dir": "04_unrevealed", "module": "rover", "lesson": "Full coverage with assertions that check almost nothing",
+     "expect": [{"before": "tubes: int = 1", "after": "tubes: int = 2", "stage": "unrevealed"},
+                {"before": "grams = 0", "after": "grams = 1", "stage": "unrevealed"}],
+     "equivalent": []},
+    {"dir": "05_equivalent", "module": "podium", "lesson": "A mutant that no test can catch",
+     "expect": [{"before": "if score > top:", "after": "if score >= top:", "stage": "masked", "cold_line": 10}],
+     "equivalent": ["if score >= top:"]},
+    {"dir": "06_stateful", "module": "turnstile", "lesson": "A bug that needs a sequence of calls",
+     "expect": [{"before": "if self.bad >= self.limit:", "after": "if self.bad > self.limit:", "stage": "uninfected"}],
+     "equivalent": []},
+    {"dir": "07_absorbed", "module": "access", "lesson": "A wrong value hidden by an `or` on the next line",
+     "expect": [{"before": "open_now = 8 <= hour < 18", "after": "open_now = 8 < hour < 18", "stage": "masked", "cold_line": 7}],
+     "equivalent": []},
+    {"dir": "08_airtight", "module": "knight", "lesson": "Nothing survives, so there is nothing to report",
+     "expect": [], "equivalent": []}
+  ]
+}

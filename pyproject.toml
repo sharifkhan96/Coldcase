@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coldcase"
+version = "0.1.0"
+description = "Mutation testing that explains why a bug escaped your tests, and writes the test that catches it."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Sharif U. Danish"}]
+keywords = ["testing", "mutation-testing", "fuzzing", "delta-debugging", "test-generation"]
+dependencies = ["pytest>=7"]
+
+[project.scripts]
+coldcase = "coldcase.cli:main"
+
+[tool.setuptools]
+packages = ["coldcase"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
